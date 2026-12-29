@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Workout Progression Calculator</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #121212; color: #fff; display: flex; justify-content: center; padding: 40px; }
+    .card { background: #1e1e1e; padding: 25px; border-radius: 10px; width: 100%; max-width: 400px; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+    h2 { margin-top: 0; color: #4caf50; }
+    label { display: block; margin-top: 12px; font-size: 14px; }
+    input { width: 100%; padding: 8px; margin-top: 5px; border-radius: 5px; border: 1px solid #444; background: #2c2c2c; color: #fff; box-sizing: border-box; }
+    button { width: 100%; margin-top: 18px; padding: 10px; background: #4caf50; color: #fff; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; }
+    button:hover { background: #45a049; }
+    .result { margin-top: 20px; padding: 12px; background: #263238; border-radius: 5px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Calculadora de Progressão</h2>
+    <label>Exercício</label>
+    <input type="text" id="exercise" placeholder="Ex: Supino Reto">
+    
+    <label>Carga Atual (kg)</label>
+    <input type="number" id="weight" placeholder="Ex: 60">
+    
+    <label>Repetições Realizadas</label>
+    <input type="number" id="reps" placeholder="Ex: 10">
+    
+    <button onclick="calcular()">Calcular Próxima Meta</button>
+    
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function calcular() {
+      const ex = document.getElementById('exercise').value || 'Exercício';
+      const weight = parseFloat(document.getElementById('weight').value);
+      const reps = parseInt(document.getElementById('reps').value);
+
+      if (!weight || !reps || weight <= 0 || reps <= 0) {
+        alert('Preenche a carga e as repetições corretamente.');
+        return;
+      }
+
+      // Fórmula de Epley para estimativa de 1RM
+      const oneRM = weight * (1 + reps / 30);
+      // Sugestão de progressão simples (+2.5 kg se fizer 10 ou mais reps)
+      const nextWeight = reps >= 10 ? weight + 2.5 : weight;
+      const tip = reps >= 10 
+        ? `Aumenta para <strong>${nextWeight.toFixed(1)} kg</strong> no próximo treino.` 
+        : `Mantém <strong>${weight} kg</strong> e tenta fazer mais repetições.`;
+
+      const resDiv = document.getElementById('result');
+      resDiv.style.display = 'block';
+      resDiv.innerHTML = `
+        <strong>${ex}</strong><br><br>
+        1RM Estimado: <strong>${oneRM.toFixed(1)} kg</strong><br>
+        Sugestão: ${tip}
+      `;
+    }
+  </script>
+</body>
+</html>
